@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$prompt-architecture:build-chain [complex task that requires multiple prompt steps]"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$prompt-architecture:design-prompt [AI feature or product to design a system prompt for]"
+policy:
+  allow_implicit_invocation: false

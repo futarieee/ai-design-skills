@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$design-agent-orchestration:map-agents [multi-agent system or agentic product to map]"
+policy:
+  allow_implicit_invocation: false

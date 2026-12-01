@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$ai-alignment-reasoning:write-policy [product or organisation to write AI policy for]"
+policy:
+  allow_implicit_invocation: false

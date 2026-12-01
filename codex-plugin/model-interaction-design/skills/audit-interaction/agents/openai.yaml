@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$model-interaction-design:audit-interaction [description of AI interaction to audit, or paste a conversation transcript]"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$ai-alignment-reasoning:red-team [AI feature or product to red-team]"
+policy:
+  allow_implicit_invocation: false

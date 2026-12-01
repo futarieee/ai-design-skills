@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$prompt-architecture:audit-prompt [paste the prompt to audit, or describe where to find it]"
+policy:
+  allow_implicit_invocation: false

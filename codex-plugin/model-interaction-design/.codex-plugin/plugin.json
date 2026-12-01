@@ -1,0 +1,16 @@
+{
+  "name": "model-interaction-design",
+  "version": "1.2.0",
+  "description": "Design how humans and AI models communicate — conversation patterns, turn-taking, mixed-initiative flows, and generative UI.",
+  "author": {
+    "name": "MC Dean",
+    "url": "https://github.com/Owl-Listener"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Model Interaction Design",
+    "longDescription": "Design how humans and AI models communicate — conversation patterns, turn-taking, mixed-initiative flows, and generative UI.",
+    "developerName": "MC Dean"
+  }
+}

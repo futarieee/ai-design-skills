@@ -1,0 +1,16 @@
+{
+  "name": "ai-alignment-reasoning",
+  "version": "1.2.0",
+  "description": "Design guardrails, safety boundaries, value alignment, and ethical constraints into AI products.",
+  "author": {
+    "name": "MC Dean",
+    "url": "https://github.com/Owl-Listener"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI Alignment Reasoning",
+    "longDescription": "Design guardrails, safety boundaries, value alignment, and ethical constraints into AI products.",
+    "developerName": "MC Dean"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$system-behavior-shaping:stress-test [AI persona specification to stress-test]"
+policy:
+  allow_implicit_invocation: false

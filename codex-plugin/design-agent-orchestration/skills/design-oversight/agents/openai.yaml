@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$design-agent-orchestration:design-oversight [agentic system or AI workflow to design oversight for]"
+policy:
+  allow_implicit_invocation: false

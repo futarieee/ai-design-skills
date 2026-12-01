@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$design-agent-orchestration:design-workflow [user goal or task that requires multiple agents]"
+policy:
+  allow_implicit_invocation: false

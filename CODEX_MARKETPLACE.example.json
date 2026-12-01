@@ -1,0 +1,44 @@
+{
+  "name": "ai-design-skills-codex",
+  "interface": {
+    "displayName": "AI Design Skills"
+  },
+  "plugins": [
+    {
+      "name": "model-interaction-design",
+      "source": { "source": "local", "path": "./codex-plugin/model-interaction-design" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    },
+    {
+      "name": "ai-alignment-reasoning",
+      "source": { "source": "local", "path": "./codex-plugin/ai-alignment-reasoning" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    },
+    {
+      "name": "system-behavior-shaping",
+      "source": { "source": "local", "path": "./codex-plugin/system-behavior-shaping" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    },
+    {
+      "name": "evaluation",
+      "source": { "source": "local", "path": "./codex-plugin/evaluation" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    },
+    {
+      "name": "design-agent-orchestration",
+      "source": { "source": "local", "path": "./codex-plugin/design-agent-orchestration" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    },
+    {
+      "name": "prompt-architecture",
+      "source": { "source": "local", "path": "./codex-plugin/prompt-architecture" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    }
+  ]
+}

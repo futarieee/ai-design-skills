@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$model-interaction-design:map-initiative [AI-powered workflow or feature to map]"
+policy:
+  allow_implicit_invocation: false

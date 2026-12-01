@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$evaluation:create-rubric [AI feature or output type to build a rubric for]"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$evaluation:design-benchmark [AI product or feature to design benchmarks for]"
+policy:
+  allow_implicit_invocation: false

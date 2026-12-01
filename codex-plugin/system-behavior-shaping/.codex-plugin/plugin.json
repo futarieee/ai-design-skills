@@ -1,0 +1,16 @@
+{
+  "name": "system-behavior-shaping",
+  "version": "1.0.0",
+  "description": "Craft AI personality, tone, persona, and behavioral consistency across contexts.",
+  "author": {
+    "name": "MC Dean",
+    "url": "https://github.com/Owl-Listener"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "System Behavior Shaping",
+    "longDescription": "Craft AI personality, tone, persona, and behavioral consistency across contexts.",
+    "developerName": "MC Dean"
+  }
+}

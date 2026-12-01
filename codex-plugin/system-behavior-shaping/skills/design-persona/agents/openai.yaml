@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$system-behavior-shaping:design-persona [product, feature, or context to design the persona for]"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$model-interaction-design:design-conversation [feature or task description]"
+policy:
+  allow_implicit_invocation: false

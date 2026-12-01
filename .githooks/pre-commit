@@ -9,16 +9,17 @@ set -euo pipefail
 repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root"
 
-# Only run if any staged change touches the canonical sources or the build itself.
-if git diff --cached --name-only | grep -qE '^(skills/|commands/|scripts/build\.py$)'; then
+# Run when any input to the generated packages changes.
+if ! git diff --cached --quiet -- skills/ commands/ ':(glob)claude-plugin/*/.claude-plugin/plugin.json' LICENSE scripts/build.py; then
     if ! command -v python3 >/dev/null 2>&1; then
         echo "pre-commit: python3 not found; skipping agent-layer rebuild" >&2
         exit 0
     fi
     python3 scripts/build.py
     # Stage anything the script changed under the materialised layers.
-    if ! git diff --quiet -- claude-plugin/ gemini-extension/; then
-        git add claude-plugin/ gemini-extension/
-        echo "pre-commit: rebuilt claude-plugin/ and gemini-extension/ and added the changes" >&2
+    if ! git diff --quiet -- claude-plugin/ gemini-extension/ codex-plugin/ ||
+        [ -n "$(git ls-files --others --exclude-standard -- claude-plugin/ gemini-extension/ codex-plugin/)" ]; then
+        git add claude-plugin/ gemini-extension/ codex-plugin/
+        echo "pre-commit: rebuilt the Claude, Gemini, and Codex packages and added the changes" >&2
     fi
 fi

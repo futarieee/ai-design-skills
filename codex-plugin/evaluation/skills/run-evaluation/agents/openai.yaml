@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$evaluation:run-evaluation [AI feature to evaluate, and optionally paste sample outputs]"
+policy:
+  allow_implicit_invocation: false

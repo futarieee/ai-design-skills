@@ -10,7 +10,7 @@
 
 Agentic skills, commands, and plugins for designing AI products — from interaction patterns to alignment, evaluation, agent orchestration, and prompt architecture.
 
-**44 skills** and **18 commands** across **6 plugins**, available for both [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Gemini CLI](https://github.com/google-gemini/gemini-cli). Same skills, same shape, both supported as first-class agents.
+**44 domain skills** and **18 workflows** across **6 plugins** for [Codex](./CODEX.md), [Claude Code](https://docs.anthropic.com/en/docs/claude-code), and [Gemini CLI](https://github.com/google-gemini/gemini-cli). Codex packages the workflows as explicitly invoked skills.
 
 ---
 
@@ -25,6 +25,10 @@ This repo is the collection. Six plugins, mapped to six layers of the discipline
 ## Quick Start
 
 Pick the install command for your agent.
+
+### Codex
+
+See the [Codex guide](./CODEX.md) for the local marketplace, plugin installation, and workflow invocation.
 
 ### Claude Code
 
@@ -65,7 +69,7 @@ For development (symlink instead of copy, so edits take effect immediately):
 gemini extensions link ./gemini-extension/model-interaction-design
 ```
 
-Both agents load skills the same way: each skill has a `description` field in its frontmatter, the agent matches your wording against those descriptions, and the relevant skill loads automatically. You do not pick the skill — the agent does.
+Domain skills can load automatically when their descriptions match your request. In Codex, select a workflow explicitly when you want its full sequence and deliverable.
 
 ---
 
@@ -73,7 +77,7 @@ Both agents load skills the same way: each skill has a `description` field in it
 
 If you have not used either Claude Code or Gemini CLI before, the path is short.
 
-1. Pick an agent. Both work with this skill set; both are well-documented; both are free for personal use. Set-up instructions for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Gemini CLI](https://github.com/google-gemini/gemini-cli).
+1. Pick an agent and follow its setup instructions. [Codex](./CODEX.md), [Claude Code](https://docs.anthropic.com/en/docs/claude-code), and [Gemini CLI](https://github.com/google-gemini/gemini-cli) are supported.
 2. Open a terminal in any project folder.
 3. Run the install command for your agent (above).
 4. From then on, the agent will load the relevant skills automatically when you ask agentic-experience-design questions.

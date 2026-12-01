@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$ai-alignment-reasoning:design-guardrails [AI feature or product to design guardrails for]"
+policy:
+  allow_implicit_invocation: false

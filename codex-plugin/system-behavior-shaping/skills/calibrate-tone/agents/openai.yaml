@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "$system-behavior-shaping:calibrate-tone [product or AI persona to calibrate tone for]"
+policy:
+  allow_implicit_invocation: false

@@ -3,7 +3,7 @@ Thanks for your interest in contributing! This collection is open to new skills,
 
 ## Repo layout
 
-There is one canonical copy of every skill and every command. The agent-specific layers (Claude Code plugins and Gemini CLI extensions) are **generated** from the canonical sources by `scripts/build.py` and committed.
+There is one canonical copy of every skill and every command. The Claude, Gemini, and Codex packages are built from those sources by `scripts/build.py` and checked into the repository.
 
 ```
 skills/<plugin>/<skill-name>/SKILL.md       # ◄ canonical skill (edit here)
@@ -22,9 +22,19 @@ gemini-extension/<plugin>/                  # Gemini CLI installable layer
 ├── skills/<skill-name>/SKILL.md            # generated copy of canonical skill
 └── commands/<command-name>.toml            # generated TOML wrapper of canonical command
 
-scripts/build.py                            # rebuilds claude-plugin/ + gemini-extension/
-.githooks/pre-commit                        # auto-runs build.py when skills/ or commands/ changes
-.github/workflows/build-check.yml           # CI fails if either layer drifts from canonical
+codex-plugin/<plugin>/                      # Codex installable layer
+├── .codex-plugin/plugin.json               # generated from Claude identity metadata
+├── LICENSE                                 # generated copy of root license
+└── skills/
+    ├── <skill-name>/SKILL.md                # generated copy of canonical skill
+    └── <command-name>/
+        ├── SKILL.md                        # generated workflow with input and dependency links
+        └── agents/openai.yaml              # generated prompt and explicit invocation policy
+
+CODEX_MARKETPLACE.example.json              # repository marketplace catalog template
+scripts/build.py                            # rebuilds all three platform packages
+.githooks/pre-commit                        # rebuilds generated packages when inputs change
+.github/workflows/build-check.yml           # CI checks generated packages for drift
 ```
 
 The agent layers are file copies, not symlinks. Earlier iterations of this layout used symlinks, but `claude plugin install` does not preserve symlinks pointing outside the plugin source directory — the cache ends up empty for `skills/` and `commands/`. Materialised copies are the only layout that works against both local-directory and GitHub marketplace installs.
@@ -42,17 +52,17 @@ description: One-line description of the skill.
 ---
 ```
 
-Run the build script (or rely on the pre-commit hook) so the new skill propagates into both agent layers:
+Run the build script to copy the new skill into all three platform packages.
 ```bash
 python3 scripts/build.py
 ```
-This regenerates `claude-plugin/<plugin>/skills/` and `gemini-extension/<plugin>/skills/`. Commit the regenerated files alongside the canonical source.
+Commit the regenerated files alongside the canonical source.
 
 ## Adding a Command
 Commands are workflows (verbs). They chain multiple skills together to accomplish a task.
 1. Create a new `.md` file at `commands/<plugin>/<command-name>.md`.
 2. Use YAML frontmatter with `description` and `argument-hint`.
-3. Commands should only reference skills from their own plugin.
+3. Commands should only reference skills from their own plugin. Write dependency names in bold, such as `**output-quality-rubrics**`, so the Codex build can resolve the bundled path.
 4. Structure commands as step-by-step processes with clear outputs.
 ```yaml
 ---
@@ -65,7 +75,7 @@ Run the build script (or rely on the pre-commit hook):
 ```bash
 python3 scripts/build.py
 ```
-This copies the `.md` into `claude-plugin/<plugin>/commands/` and generates `gemini-extension/<plugin>/commands/<command-name>.toml`. Commit the regenerated files alongside the source `.md`.
+This copies the Markdown into `claude-plugin/<plugin>/commands/`, generates `gemini-extension/<plugin>/commands/<command-name>.toml`, and creates an explicit-only Codex skill at `codex-plugin/<plugin>/skills/<command-name>/`. Commit the regenerated files alongside the source Markdown.
 
 ## Adding a Plugin
 A plugin is a collection of related skills and commands.
@@ -75,16 +85,17 @@ A plugin is a collection of related skills and commands.
 4. Create `gemini-extension/<plugin>/gemini-extension.json` (with `name`, `version`, `description`, `contextFileName: "GEMINI.md"`).
 5. Add `gemini-extension/<plugin>/GEMINI.md` that `@`-includes every skill (`@./skills/<name>/SKILL.md`).
 6. Add `gemini-extension/<plugin>/README.md`.
-7. Run `python3 scripts/build.py` to materialise both agent layers' `skills/` and `commands/` from the canonical sources.
+7. Run `python3 scripts/build.py` to build all three packages. Keep the Claude plugin's `name`, `version`, `description`, `author`, and `license` populated because the Codex manifest reuses them.
 8. Add the plugin to the root `.claude-plugin/marketplace.json` (`{ "name": "...", "source": "./claude-plugin/<plugin>" }`).
-9. Update the root `README.md` plugins table.
+9. Add the plugin to `CODEX_MARKETPLACE.example.json` with `source.path` set to `./codex-plugin/<plugin>`. Keep any activated Codex catalog in sync with the template.
+10. Update the root `README.md` plugins table.
 
 ## Local setup
-Activate the pre-commit hook so both agent layers stay in sync automatically:
+To rebuild all three packages before committing, activate the pre-commit hook.
 ```bash
 git config core.hooksPath .githooks
 ```
-The hook is a no-op if you don't touch `skills/`, `commands/`, or the build script. CI rejects any drift in `claude-plugin/` or `gemini-extension/`, so even contributors who skip the hook are caught before merge.
+The hook runs when staged changes touch `skills/`, `commands/`, Claude plugin identity metadata, `LICENSE`, or `scripts/build.py`. CI checks for tracked and untracked drift in `claude-plugin/`, `gemini-extension/`, and `codex-plugin/`. On Windows, run `py -3 scripts/build.py` from PowerShell or use Python 3 from Git Bash. Plugin use requires no Python or Git hook.
 
 ## Guidelines
 - Skills should contain original design thinking, not just summaries of existing frameworks.

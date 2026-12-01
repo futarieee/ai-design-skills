@@ -1,0 +1,16 @@
+{
+  "name": "prompt-architecture",
+  "version": "1.0.0",
+  "description": "Structure prompts as design artefacts — system prompts, templates, chains, and reusable patterns.",
+  "author": {
+    "name": "MC Dean",
+    "url": "https://github.com/Owl-Listener"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Prompt Architecture",
+    "longDescription": "Structure prompts as design artefacts — system prompts, templates, chains, and reusable patterns.",
+    "developerName": "MC Dean"
+  }
+}
